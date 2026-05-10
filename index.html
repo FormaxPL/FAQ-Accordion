@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<title>FAQ Accordion</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Work Sans', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #f8eeff;
+  background-image: url("background-pattern-desktop.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: top;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* CARD */
+.container {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.header img {
+  width: 30px;
+}
+
+.header h1 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* FAQ ITEM */
+.faq {
+  border-bottom: 1px solid #eee;
+  padding: 18px 0;
+}
+
+.question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.question h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.question:hover h3 {
+  color: #ad28eb;
+}
+
+/* ICON */
+.icon {
+  width: 30px;
+  height: 30px;
+}
+
+.icon img {
+  width: 100%;
+}
+
+/* ANSWER */
+.answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  color: #777;
+  font-size: 14px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.faq.active .answer {
+  max-height: 200px;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+  body {
+    background-image: url("background-pattern-mobile.svg");
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .question h3 {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  
+  <div class="header">
+    <img src="icon-star.svg" alt="star">
+    <h1>FAQs</h1>
+  </div>
+
+  <!-- ITEM -->
+  <div class="faq active">
+    <div class="question">
+      <h3>What is Frontend Mentor, and how will it help me?</h3>
+      <div class="icon">
+        <img src="icon-minus.svg" alt="">
+      </div>
+    </div>
+    <div class="answer">
+      Frontend Mentor offers realistic coding challenges to help developers improve their frontend coding skills with projects in HTML, CSS, and JavaScript. It's suitable for all levels and ideal for portfolio building.
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="question">
+      <h3>Is Frontend Mentor free?</h3>
+      <div class="icon">
+        <img src="icon-plus.svg" alt="">
+      </div>
+    </div>
+    <div class="answer">
+      Yes, Frontend Mentor offers both free and premium challenges.
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="question">
+      <h3>Can I use Frontend Mentor projects in my portfolio?</h3>
+      <div class="icon">
+        <img src="icon-plus.svg" alt="">
+      </div>
+    </div>
+    <div class="answer">
+      Absolutely! You can use completed projects in your portfolio.
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="question">
+      <h3>How can I get help if I'm stuck on a challenge?</h3>
+      <div class="icon">
+        <img src="icon-plus.svg" alt="">
+      </div>
+    </div>
+    <div class="answer">
+      You can ask questions in the Frontend Mentor community or check solutions.
+    </div>
+  </div>
+
+</div>
+
+<script>
+const faqs = document.querySelectorAll(".faq");
+
+faqs.forEach(faq => {
+  faq.querySelector(".question").addEventListener("click", () => {
+    
+    faqs.forEach(item => {
+      if(item !== faq){
+        item.classList.remove("active");
+        item.querySelector(".icon img").src = "icon-plus.svg";
+      }
+    });
+
+    faq.classList.toggle("active");
+
+    const iconImg = faq.querySelector(".icon img");
+    iconImg.src = faq.classList.contains("active")
+      ? "icon-minus.svg"
+      : "icon-plus.svg";
+  });
+});
+</script>
+
+</body>
+</html>
